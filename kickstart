@@ -69,6 +69,23 @@ if [ "$MACHINE" != "Windows" ]; then
     fi
 fi
 
+# Tmux 配置 (Oh My Tmux)
+if [ "$MACHINE" != "Windows" ]; then
+    if [ ! -d "$HOME/.tmux" ]; then
+        log "安装 Oh My Tmux..."
+        git clone https://github.com/gpakosz/.tmux.git "$HOME/.tmux"
+        ln -s -f "$HOME/.tmux/.tmux.conf" "$HOME/.tmux.conf"
+    else
+        log "Oh My Tmux 已安装，跳过."
+    fi
+
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    if [ -f "$SCRIPT_DIR/dotfiles/.tmux.conf.local" ]; then
+        log "应用自定义 Tmux 配置 (包含优化的状态栏)..."
+        cp -f "$SCRIPT_DIR/dotfiles/.tmux.conf.local" "$HOME/.tmux.conf.local"
+    fi
+fi
+
 # 3. Python 工具链 (uv)
 if ! command -v uv &> /dev/null; then
   log "安装极速 Python 包管理器 (uv)..."
